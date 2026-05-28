@@ -1,0 +1,421 @@
+.page {
+  display: flex;
+  flex-direction: column;
+  gap: 22px;
+}
+
+/* ---------------------------------------------------------- toolbar */
+.toolbar {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+.searchWrap {
+  position: relative;
+  flex: 1;
+  max-width: 520px;
+}
+.searchIcon {
+  position: absolute;
+  left: 14px;
+  top: 50%;
+  transform: translateY(-50%);
+  color: var(--tx-500);
+  font-size: 16px;
+  pointer-events: none;
+}
+.search { padding-left: 40px; }
+.clear {
+  position: absolute;
+  right: 10px;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 22px;
+  height: 22px;
+  border-radius: 6px;
+  border: none;
+  background: var(--surface-2);
+  color: var(--tx-500);
+  cursor: pointer;
+  font-size: 10px;
+  transition: all var(--t-fast);
+}
+.clear:hover { color: var(--tx-100); background: var(--surface-3); }
+.toolMeta {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  white-space: nowrap;
+}
+
+/* ---------------------------------------------------------- layout */
+.layout {
+  display: grid;
+  grid-template-columns: 1fr 320px;
+  gap: 24px;
+  align-items: start;
+}
+.main {
+  display: flex;
+  flex-direction: column;
+  gap: 32px;
+  min-width: 0;
+}
+.rail {
+  position: sticky;
+  top: 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+/* ===================================================== SOURCE GROUP BLOCK */
+.group {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+  border-radius: var(--r-lg);
+  border: 1px solid var(--line);
+  background: var(--surface-0);
+  box-shadow: var(--sh-1);
+  overflow: hidden;
+}
+
+/* coloured top bar — vendor-specific via modifier classes */
+.groupBar {
+  height: 4px;
+  width: 100%;
+}
+.groupBar--mine   { background: linear-gradient(90deg, var(--v-mine),   #4ebb87); }
+.groupBar--claude { background: linear-gradient(90deg, var(--v-claude),  #e8b55a); }
+.groupBar--codex  { background: linear-gradient(90deg, var(--v-codex),   #7aabff); }
+.groupBar--custom { background: linear-gradient(90deg, var(--v-custom),  #b07ae0); }
+.groupBar--other  { background: linear-gradient(90deg, var(--line-strong), var(--surface-3)); }
+
+.groupHead {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+  padding: 16px 20px 14px;
+  border-bottom: 1px solid var(--line-soft);
+  background: var(--surface-0);
+}
+
+.groupIcon {
+  flex: none;
+  width: 36px;
+  height: 36px;
+  border-radius: 10px;
+  display: grid;
+  place-items: center;
+  font-size: 16px;
+  border: 1px solid var(--line);
+  background: var(--surface-1);
+}
+.groupIcon--mine   { background: rgba(30,122,78,.08);   border-color: rgba(30,122,78,.22); }
+.groupIcon--claude { background: rgba(184,120,32,.08);  border-color: rgba(184,120,32,.22); }
+.groupIcon--codex  { background: rgba(46,111,204,.08);  border-color: rgba(46,111,204,.22); }
+.groupIcon--custom { background: rgba(122,63,170,.08);  border-color: rgba(122,63,170,.22); }
+
+.groupHeadMeta {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+  flex: 1;
+}
+.groupTitleRow {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+.groupTitle {
+  font-size: 17px;
+  font-weight: 600;
+  color: var(--tx-100);
+  font-family: var(--font-display);
+}
+.groupCount {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  color: var(--tx-500);
+  padding: 2px 9px;
+  border-radius: var(--r-pill);
+  border: 1px solid var(--line);
+  background: var(--surface-1);
+}
+.groupPath {
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+  color: var(--tx-700);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.groupBadges {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
+/* "我的技能" special mine label */
+.mineBadge {
+  font-family: var(--font-mono);
+  font-size: 10px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--v-mine);
+  background: rgba(30, 122, 78, 0.1);
+  border: 1px solid rgba(30, 122, 78, 0.28);
+  border-radius: var(--r-pill);
+  padding: 3px 10px;
+}
+
+/* ---------------------------------------------------------- cards grid */
+.cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(248px, 1fr));
+  gap: 1px;
+  background: var(--line-soft);
+  border-top: 1px solid var(--line-soft);
+}
+
+.skillCard {
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+  padding: 16px;
+  text-align: left;
+  cursor: pointer;
+  overflow: hidden;
+  background: var(--surface-0);
+  border: none;
+  border-radius: 0;
+  box-shadow: none;
+  transition:
+    background var(--t-fast) var(--ease),
+    box-shadow var(--t-med) var(--ease);
+}
+.skillCard::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 0;
+  bottom: 0;
+  width: 3px;
+  opacity: 0;
+  transition: opacity var(--t-med) var(--ease);
+}
+.skillCard--mine::before   { background: var(--v-mine); }
+.skillCard--claude::before { background: var(--v-claude); }
+.skillCard--codex::before  { background: var(--v-codex); }
+.skillCard--custom::before { background: var(--v-custom); }
+
+.skillCard:hover {
+  background: var(--surface-1);
+  box-shadow: inset 0 0 0 1px var(--line);
+  z-index: 1;
+}
+.skillCard:hover::before { opacity: 1; }
+.skillCard:focus-visible {
+  outline: none;
+  box-shadow: inset 0 0 0 2px var(--ember-300);
+  z-index: 1;
+}
+.skillError { background: rgba(214, 59, 59, 0.03); }
+
+.skillTop {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+.skillName {
+  font-size: 14px;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  color: var(--tx-100);
+  font-family: var(--font-mono);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.skillArrow {
+  flex: none;
+  color: var(--tx-700);
+  font-size: 14px;
+  transition: transform var(--t-med) var(--ease), color var(--t-med) var(--ease);
+}
+.skillCard:hover .skillArrow {
+  color: var(--ember-300);
+  transform: translateX(3px);
+}
+
+.skillDesc {
+  font-size: 12.5px;
+  color: var(--tx-500);
+  line-height: 1.5;
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  min-height: 36px;
+}
+
+.skillFoot {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  margin-top: 2px;
+}
+.errBadge {
+  color: var(--err);
+  border-color: var(--err-border);
+  background: var(--err-bg);
+}
+.skillPath {
+  margin-left: auto;
+  font-size: 10px;
+  color: var(--tx-700);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* ---------------------------------------------------------- rail cards */
+.railHead {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 12px;
+}
+.dirCard { padding: 16px; }
+.dirList {
+  list-style: none;
+  margin: 0 0 14px;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.dirItem {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 9px 10px;
+  border-radius: var(--r-sm);
+  border: 1px solid var(--line-soft);
+  background: var(--surface-1);
+}
+.dirVendor { flex: none; }
+.dirMeta {
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+  min-width: 0;
+  flex: 1;
+}
+.dirLabel {
+  font-size: 12.5px;
+  font-weight: 500;
+  color: var(--tx-200);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.dirPath {
+  font-size: 10px;
+  color: var(--tx-700);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.dirLock {
+  flex: none;
+  font-family: var(--font-mono);
+  font-size: 9.5px;
+  letter-spacing: 0.1em;
+  color: var(--tx-700);
+  border: 1px solid var(--line);
+  border-radius: var(--r-pill);
+  padding: 2px 7px;
+  background: var(--surface-2);
+}
+.dirDel {
+  flex: none;
+  width: 24px;
+  height: 24px;
+  border-radius: 6px;
+  border: 1px solid var(--line);
+  background: var(--surface-0);
+  color: var(--tx-500);
+  cursor: pointer;
+  font-size: 10px;
+  transition: all var(--t-fast);
+}
+.dirDel:hover {
+  color: var(--err);
+  border-color: var(--err-border);
+  background: var(--err-bg);
+}
+
+.dirAdd {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding-top: 14px;
+  border-top: 1px solid var(--line-soft);
+}
+
+/* ---------------------------------------------------------- viewer */
+.viewerLoading {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: var(--tx-500);
+  padding: 24px 0;
+}
+.viewerDesc { color: var(--tx-300); margin-bottom: 10px; }
+.viewerPath {
+  font-size: 11px;
+  color: var(--tx-500);
+  padding: 7px 10px;
+  border-radius: var(--r-sm);
+  border: 1px solid var(--line);
+  background: var(--surface-1);
+  word-break: break-all;
+  margin-bottom: 16px;
+}
+/* intentionally dark code panel — renders SKILL.md source */
+.viewerBody {
+  font-family: var(--font-mono);
+  font-size: 12.5px;
+  line-height: 1.7;
+  color: #d4d8e2;
+  background: #1c1e26;
+  border: 1px solid #2e3040;
+  border-radius: var(--r-md);
+  padding: 16px 18px;
+  margin: 0;
+  white-space: pre-wrap;
+  word-break: break-word;
+  max-height: 52vh;
+  overflow: auto;
+}
+
+/* ---------------------------------------------------------- responsive */
+@media (max-width: 960px) {
+  .layout { grid-template-columns: 1fr; }
+  .rail { position: static; flex-direction: row; flex-wrap: wrap; }
+  .rail > * { flex: 1; min-width: 280px; }
+}
+@media (max-width: 560px) {
+  .toolbar { flex-direction: column; align-items: stretch; }
+  .searchWrap { max-width: none; }
+  .toolMeta { justify-content: space-between; }
+  .cards { grid-template-columns: 1fr; }
+}

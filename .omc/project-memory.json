@@ -1,0 +1,375 @@
+{
+  "version": "1.0.0",
+  "lastScanned": 1779958478265,
+  "projectRoot": "/Users/hechao/project/skill-studio",
+  "techStack": {
+    "languages": [
+      {
+        "name": "JavaScript/TypeScript",
+        "version": null,
+        "confidence": "high",
+        "markers": [
+          "package.json"
+        ]
+      }
+    ],
+    "frameworks": [],
+    "packageManager": "npm",
+    "runtime": null
+  },
+  "build": {
+    "buildCommand": "npm run build",
+    "testCommand": "npm test",
+    "lintCommand": null,
+    "devCommand": "npm run dev",
+    "scripts": {
+      "dev": "concurrently -n server,client -c blue,magenta \"npm:dev -w server\" \"npm:dev -w client\"",
+      "build": "npm run build -w client && npm run build -w server",
+      "start": "node server/dist/index.js",
+      "test": "npm run test -w server",
+      "typecheck": "npm run typecheck -w server && npm run typecheck -w client"
+    }
+  },
+  "conventions": {
+    "namingStyle": null,
+    "importStyle": null,
+    "testPattern": null,
+    "fileOrganization": null
+  },
+  "structure": {
+    "isMonorepo": true,
+    "workspaces": [
+      "server",
+      "client"
+    ],
+    "mainDirectories": [
+      "docs"
+    ],
+    "gitBranches": null
+  },
+  "customNotes": [],
+  "directoryMap": {
+    "client": {
+      "path": "client",
+      "purpose": null,
+      "fileCount": 4,
+      "lastAccessed": 1779958478249,
+      "keyFiles": [
+        "index.html",
+        "package.json",
+        "tsconfig.json",
+        "vite.config.ts"
+      ]
+    },
+    "docs": {
+      "path": "docs",
+      "purpose": "Documentation",
+      "fileCount": 1,
+      "lastAccessed": 1779958478250,
+      "keyFiles": [
+        "API.md"
+      ]
+    },
+    "server": {
+      "path": "server",
+      "purpose": null,
+      "fileCount": 3,
+      "lastAccessed": 1779958478261,
+      "keyFiles": [
+        "package.json",
+        "tsconfig.json",
+        "vitest.config.ts"
+      ]
+    },
+    "client/dist": {
+      "path": "client/dist",
+      "purpose": "Distribution/build output",
+      "fileCount": 2,
+      "lastAccessed": 1779958478261,
+      "keyFiles": [
+        "favicon.svg",
+        "index.html"
+      ]
+    },
+    "client/node_modules": {
+      "path": "client/node_modules",
+      "purpose": "Dependencies",
+      "fileCount": 0,
+      "lastAccessed": 1779958478262,
+      "keyFiles": []
+    },
+    "client/public": {
+      "path": "client/public",
+      "purpose": "Public files",
+      "fileCount": 1,
+      "lastAccessed": 1779958478263,
+      "keyFiles": [
+        "favicon.svg"
+      ]
+    },
+    "client/src": {
+      "path": "client/src",
+      "purpose": "Source code",
+      "fileCount": 5,
+      "lastAccessed": 1779958478263,
+      "keyFiles": [
+        "App.module.css",
+        "App.tsx",
+        "main.tsx"
+      ]
+    },
+    "server/dist": {
+      "path": "server/dist",
+      "purpose": "Distribution/build output",
+      "fileCount": 18,
+      "lastAccessed": 1779958478263,
+      "keyFiles": [
+        "app.js",
+        "app.js.map",
+        "config.js"
+      ]
+    },
+    "server/node_modules": {
+      "path": "server/node_modules",
+      "purpose": "Dependencies",
+      "fileCount": 0,
+      "lastAccessed": 1779958478264,
+      "keyFiles": []
+    },
+    "server/src": {
+      "path": "server/src",
+      "purpose": "Source code",
+      "fileCount": 10,
+      "lastAccessed": 1779958478264,
+      "keyFiles": [
+        "app.ts",
+        "config.ts",
+        "importService.ts"
+      ]
+    },
+    "server/test": {
+      "path": "server/test",
+      "purpose": "Test files",
+      "fileCount": 5,
+      "lastAccessed": 1779958478264,
+      "keyFiles": [
+        "app.test.ts",
+        "importService.test.ts",
+        "runner.test.ts"
+      ]
+    }
+  },
+  "hotPaths": [
+    {
+      "path": "client/src/pages/RunPage.tsx",
+      "accessCount": 7,
+      "lastAccessed": 1779958983206,
+      "type": "file"
+    },
+    {
+      "path": "server/src/routes/run.ts",
+      "accessCount": 6,
+      "lastAccessed": 1779958916967,
+      "type": "file"
+    },
+    {
+      "path": "server/src/runner.ts",
+      "accessCount": 5,
+      "lastAccessed": 1779958885491,
+      "type": "file"
+    },
+    {
+      "path": "server/src/importService.ts",
+      "accessCount": 5,
+      "lastAccessed": 1779958945807,
+      "type": "file"
+    },
+    {
+      "path": "client/src/pages/SkillsPage.tsx",
+      "accessCount": 3,
+      "lastAccessed": 1779961007253,
+      "type": "file"
+    },
+    {
+      "path": "server/src/types.ts",
+      "accessCount": 2,
+      "lastAccessed": 1779958609363,
+      "type": "file"
+    },
+    {
+      "path": "docs/API.md",
+      "accessCount": 2,
+      "lastAccessed": 1779958610041,
+      "type": "file"
+    },
+    {
+      "path": "server/src/routes/import.ts",
+      "accessCount": 2,
+      "lastAccessed": 1779958619051,
+      "type": "file"
+    },
+    {
+      "path": "server/src/skillRegistry.ts",
+      "accessCount": 2,
+      "lastAccessed": 1779958619477,
+      "type": "file"
+    },
+    {
+      "path": "client/src/styles/global.css",
+      "accessCount": 2,
+      "lastAccessed": 1779960688962,
+      "type": "file"
+    },
+    {
+      "path": "client/src/App.module.css",
+      "accessCount": 2,
+      "lastAccessed": 1779960717232,
+      "type": "file"
+    },
+    {
+      "path": "client/src/components/Modal.module.css",
+      "accessCount": 2,
+      "lastAccessed": 1779960731676,
+      "type": "file"
+    },
+    {
+      "path": "client/src/components/Toast.module.css",
+      "accessCount": 2,
+      "lastAccessed": 1779960747012,
+      "type": "file"
+    },
+    {
+      "path": "client/src/components/ImportDropzone.module.css",
+      "accessCount": 2,
+      "lastAccessed": 1779960763657,
+      "type": "file"
+    },
+    {
+      "path": "client/src/pages/SkillsPage.module.css",
+      "accessCount": 2,
+      "lastAccessed": 1779960811943,
+      "type": "file"
+    },
+    {
+      "path": "client/src/pages/WorkflowPage.module.css",
+      "accessCount": 2,
+      "lastAccessed": 1779960866749,
+      "type": "file"
+    },
+    {
+      "path": "client/src/pages/RunPage.module.css",
+      "accessCount": 2,
+      "lastAccessed": 1779960906504,
+      "type": "file"
+    },
+    {
+      "path": "client/src/pages/SettingsPage.module.css",
+      "accessCount": 2,
+      "lastAccessed": 1779960925433,
+      "type": "file"
+    },
+    {
+      "path": "server/src/config.ts",
+      "accessCount": 1,
+      "lastAccessed": 1779958596617,
+      "type": "file"
+    },
+    {
+      "path": "server/src/routes/settings.ts",
+      "accessCount": 1,
+      "lastAccessed": 1779958600176,
+      "type": "file"
+    },
+    {
+      "path": "server/src/routes/directories.ts",
+      "accessCount": 1,
+      "lastAccessed": 1779958602017,
+      "type": "file"
+    },
+    {
+      "path": "server/src/routes/skills.ts",
+      "accessCount": 1,
+      "lastAccessed": 1779958602542,
+      "type": "file"
+    },
+    {
+      "path": "server/src/app.ts",
+      "accessCount": 1,
+      "lastAccessed": 1779958607343,
+      "type": "file"
+    },
+    {
+      "path": "server/src/workflowStore.ts",
+      "accessCount": 1,
+      "lastAccessed": 1779958607825,
+      "type": "file"
+    },
+    {
+      "path": "client/src/pages/WorkflowPage.tsx",
+      "accessCount": 1,
+      "lastAccessed": 1779958608317,
+      "type": "file"
+    },
+    {
+      "path": "server/src/index.ts",
+      "accessCount": 1,
+      "lastAccessed": 1779958608335,
+      "type": "file"
+    },
+    {
+      "path": "server/src/notifier.ts",
+      "accessCount": 1,
+      "lastAccessed": 1779958608969,
+      "type": "file"
+    },
+    {
+      "path": "client/src/lib/api.ts",
+      "accessCount": 1,
+      "lastAccessed": 1779958609117,
+      "type": "file"
+    },
+    {
+      "path": "client/src/types.ts",
+      "accessCount": 1,
+      "lastAccessed": 1779958609345,
+      "type": "file"
+    },
+    {
+      "path": "client/src/components/ImportDropzone.tsx",
+      "accessCount": 1,
+      "lastAccessed": 1779958614138,
+      "type": "file"
+    },
+    {
+      "path": "client/src/lib/useSkills.ts",
+      "accessCount": 1,
+      "lastAccessed": 1779958614505,
+      "type": "file"
+    },
+    {
+      "path": "client/src/App.tsx",
+      "accessCount": 1,
+      "lastAccessed": 1779958614951,
+      "type": "file"
+    },
+    {
+      "path": "client/src/pages/SettingsPage.tsx",
+      "accessCount": 1,
+      "lastAccessed": 1779958619859,
+      "type": "file"
+    },
+    {
+      "path": "server/test/runner.test.ts",
+      "accessCount": 1,
+      "lastAccessed": 1779958818112,
+      "type": "file"
+    },
+    {
+      "path": "README.md",
+      "accessCount": 1,
+      "lastAccessed": 1779959145231,
+      "type": "file"
+    }
+  ],
+  "userDirectives": []
+}

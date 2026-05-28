@@ -1,0 +1,255 @@
+.shell {
+  position: relative;
+  z-index: 1;
+  max-width: 1240px;
+  margin: 0 auto;
+  padding: 0 28px 56px;
+  min-height: 100%;
+  display: flex;
+  flex-direction: column;
+}
+
+/* ------------------------------------------------------------- brand */
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  padding: 30px 4px 26px;
+}
+
+.mark {
+  position: relative;
+  flex: none;
+  width: 56px;
+  height: 56px;
+  border-radius: 16px;
+  border: 1px solid var(--line);
+  background: var(--surface-0);
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  box-shadow: var(--sh-2);
+}
+/* subtle warm glow behind the forge stack icon */
+.markGlow {
+  position: absolute;
+  bottom: -8px;
+  left: 10%;
+  right: 10%;
+  height: 55%;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(200, 96, 26, 0.35), transparent 70%);
+  filter: blur(5px);
+  animation: forge 3.6s var(--ease-in-out) infinite;
+}
+@keyframes forge {
+  0%,
+  100% {
+    opacity: 0.5;
+    transform: translateY(2px) scale(0.92);
+  }
+  50% {
+    opacity: 0.9;
+    transform: translateY(-1px) scale(1.06);
+  }
+}
+.markStack {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+}
+.markStack i {
+  display: block;
+  height: 5px;
+  border-radius: 3px;
+}
+.markStack i:nth-child(1) {
+  background: linear-gradient(90deg, var(--ember-300), var(--ember-500));
+}
+.markStack i:nth-child(2) {
+  background: var(--ember-200);
+}
+.markStack i:nth-child(3) {
+  background: var(--cyan-400);
+}
+
+.brandText {
+  flex: 1;
+  min-width: 0;
+}
+.brandTitle {
+  display: flex;
+  align-items: baseline;
+  gap: 12px;
+  flex-wrap: wrap;
+  font-size: 30px;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  color: var(--tx-100);
+}
+.brandZh {
+  font-family: var(--font-mono);
+  font-size: 13px;
+  letter-spacing: 0.32em;
+  color: var(--ember-400);
+  padding: 3px 10px;
+  border: 1px solid rgba(200, 96, 26, 0.28);
+  border-radius: var(--r-pill);
+  background: var(--ember-050);
+  transform: translateY(-2px);
+}
+.brandSub {
+  margin-top: 5px;
+  font-size: 13px;
+  color: var(--tx-500);
+  letter-spacing: 0.01em;
+}
+
+.health {
+  flex: none;
+}
+
+/* ------------------------------------------------------------- tabs */
+.tabs {
+  position: relative;
+  display: flex;
+  gap: 4px;
+  padding: 5px;
+  border: 1px solid var(--line);
+  border-radius: var(--r-lg);
+  background: var(--surface-1);
+  box-shadow: var(--sh-1);
+  margin-bottom: 28px;
+}
+.tab {
+  position: relative;
+  z-index: 1;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0;
+  padding: 11px 16px;
+  border: none;
+  background: none;
+  border-radius: var(--r-md);
+  cursor: pointer;
+  color: var(--tx-500);
+  text-align: left;
+  transition: color var(--t-med) var(--ease);
+}
+.tab:hover {
+  color: var(--tx-300);
+}
+.tab:focus-visible {
+  outline: none;
+  box-shadow: 0 0 0 2px var(--canvas), 0 0 0 4px var(--ember-300);
+}
+.tabActive {
+  color: var(--tx-100);
+}
+.tabGlyph {
+  font-size: 15px;
+  line-height: 1;
+  margin-bottom: 6px;
+  opacity: 0.7;
+}
+.tabActive .tabGlyph {
+  color: var(--ember-300);
+  opacity: 1;
+}
+.tabLabel {
+  font-size: 15px;
+  font-weight: 500;
+  letter-spacing: 0.04em;
+}
+.tabSub {
+  font-family: var(--font-mono);
+  font-size: 10px;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--tx-700);
+  margin-top: 2px;
+}
+.tabActive .tabSub {
+  color: var(--ember-300);
+}
+
+/* sliding indicator behind active tab */
+.tabRail {
+  position: absolute;
+  z-index: 0;
+  top: 5px;
+  bottom: 5px;
+  left: 5px;
+  width: calc((100% - 10px) / 4);
+  border-radius: var(--r-md);
+  background: var(--surface-0);
+  border: 1px solid var(--line);
+  box-shadow: var(--sh-1);
+  transform: translateX(calc(var(--idx) * 100%));
+  transition: transform var(--t-med) var(--ease);
+}
+
+/* ------------------------------------------------------------- main */
+.main {
+  flex: 1;
+  animation: page-in 0.5s var(--ease) both;
+}
+@keyframes page-in {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+.footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: 40px;
+  padding-top: 18px;
+  border-top: 1px solid var(--line-soft);
+  font-size: 11px;
+  letter-spacing: 0.06em;
+}
+
+/* ------------------------------------------------------------- responsive */
+@media (max-width: 720px) {
+  .shell {
+    padding: 0 16px 40px;
+  }
+  .brand {
+    flex-wrap: wrap;
+    gap: 14px;
+    padding: 22px 0 18px;
+  }
+  .brandTitle {
+    font-size: 24px;
+  }
+  .health {
+    order: 3;
+  }
+  .tabSub {
+    display: none;
+  }
+  .tab {
+    align-items: center;
+    padding: 10px 8px;
+  }
+  .tabLabel {
+    font-size: 13px;
+  }
+}
+@media (max-width: 460px) {
+  .footer {
+    flex-direction: column;
+    gap: 6px;
+  }
+}

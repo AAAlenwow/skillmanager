@@ -1,0 +1,97 @@
+.page { max-width: 920px; }
+.grid {
+  display: grid;
+  grid-template-columns: 320px 1fr;
+  gap: 22px;
+  align-items: start;
+}
+
+.cardTitle {
+  font-size: 19px; font-weight: 500;
+  color: var(--tx-100); margin: 6px 0 18px;
+}
+
+/* ----- health card ----- */
+.healthCard { padding: 20px; position: sticky; top: 18px; }
+.healthBody { display: flex; flex-direction: column; gap: 14px; }
+.healthNote { font-size: 12.5px; color: var(--tx-500); line-height: 1.6; }
+.healthNote .mono { color: var(--ember-400); font-size: 11.5px; word-break: break-all; }
+
+/* ----- panel ----- */
+.panel { padding: 24px; display: flex; flex-direction: column; gap: 18px; }
+
+.dual { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+
+.segment {
+  display: flex; gap: 3px; padding: 3px;
+  border: 1px solid var(--line); border-radius: var(--r-md);
+  background: var(--surface-1);
+}
+.segBtn {
+  flex: 1; font-family: var(--font-mono); font-size: 12px;
+  padding: 9px 6px; border: none; border-radius: var(--r-sm);
+  background: none; color: var(--tx-500); cursor: pointer;
+  transition: all var(--t-fast) var(--ease);
+}
+.segBtn:hover { color: var(--tx-300); }
+.segActive {
+  background: var(--surface-0);
+  color: var(--tx-100);
+  border: 1px solid var(--line);
+  box-shadow: var(--sh-1);
+}
+
+/* ----- api key ----- */
+.keySet {
+  color: var(--cyan-400);
+  font-family: var(--font-mono); font-size: 10px; letter-spacing: 0.08em;
+}
+.keyRow { display: flex; gap: 8px; }
+.keyRow .input { flex: 1; }
+.keyHint { font-family: var(--font-mono); font-size: 10.5px; color: var(--tx-700); letter-spacing: 0.04em; }
+
+/* ----- toggle ----- */
+.toggleRow {
+  display: flex; align-items: center; justify-content: space-between;
+  gap: 16px; padding: 14px 16px;
+  border: 1px solid var(--line); border-radius: var(--r-md);
+  background: var(--surface-1);
+}
+.toggleText { display: flex; flex-direction: column; gap: 3px; font-size: 13px; }
+.toggleText strong { font-weight: 600; color: var(--tx-100); }
+.toggleText .muted { font-size: 12px; }
+
+.switch {
+  flex: none; position: relative;
+  width: 46px; height: 26px;
+  border-radius: var(--r-pill);
+  border: 1px solid var(--line-strong);
+  background: var(--surface-3);
+  cursor: pointer; padding: 0;
+  transition: background var(--t-med) var(--ease), border-color var(--t-med);
+}
+.switchOn {
+  background: linear-gradient(135deg, var(--ember-300), var(--ember-500));
+  border-color: transparent;
+}
+.knob {
+  position: absolute; top: 2px; left: 2px;
+  width: 20px; height: 20px; border-radius: 50%;
+  background: #fff;
+  box-shadow: var(--sh-1);
+  transition: transform var(--t-med) var(--ease);
+}
+.switchOn .knob { transform: translateX(20px); }
+
+.saveRow {
+  display: flex; justify-content: flex-end; gap: 10px;
+  margin-top: 4px; padding-top: 18px;
+  border-top: 1px solid var(--line-soft);
+}
+
+/* responsive */
+@media (max-width: 760px) {
+  .grid { grid-template-columns: 1fr; }
+  .healthCard { position: static; }
+  .dual { grid-template-columns: 1fr; }
+}

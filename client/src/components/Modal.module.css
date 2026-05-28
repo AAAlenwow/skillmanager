@@ -1,0 +1,111 @@
+.backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 150;
+  display: grid;
+  place-items: center;
+  padding: 24px;
+  background: rgba(20, 20, 40, 0.35);
+  backdrop-filter: blur(6px) saturate(140%);
+  animation: fade 0.22s var(--ease) both;
+}
+@keyframes fade {
+  from { opacity: 0; }
+  to   { opacity: 1; }
+}
+
+.panel {
+  position: relative;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  max-height: calc(100vh - 48px);
+  background: var(--surface-0);
+  border: 1px solid var(--line);
+  border-radius: var(--r-xl);
+  box-shadow: var(--sh-3);
+  outline: none;
+  animation: pop 0.32s var(--ease) both;
+  overflow: hidden;
+}
+/* top accent stripe */
+.panel::before {
+  content: '';
+  position: absolute;
+  inset: 0 0 auto 0;
+  height: 3px;
+  background: linear-gradient(90deg, transparent, var(--ember-300), var(--cyan-400), transparent);
+  opacity: 0.7;
+}
+@keyframes pop {
+  from { opacity: 0; transform: translateY(14px) scale(0.97); }
+  to   { opacity: 1; transform: none; }
+}
+
+.sm { max-width: 440px; }
+.md { max-width: 560px; }
+.lg { max-width: 880px; }
+
+.head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 22px 24px 16px;
+  border-bottom: 1px solid var(--line-soft);
+}
+.headText {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  min-width: 0;
+}
+.eyebrow {
+  color: var(--ember-300);
+}
+.title {
+  font-size: 22px;
+  color: var(--tx-100);
+}
+
+.x {
+  flex: none;
+  width: 32px;
+  height: 32px;
+  display: grid;
+  place-items: center;
+  border-radius: var(--r-sm);
+  border: 1px solid var(--line);
+  background: var(--surface-1);
+  color: var(--tx-500);
+  cursor: pointer;
+  font-size: 12px;
+  transition: all var(--t-fast) var(--ease);
+}
+.x:hover {
+  color: var(--tx-100);
+  background: var(--surface-2);
+  border-color: var(--line-strong);
+}
+
+.content {
+  padding: 20px 24px;
+  overflow: auto;
+  color: var(--tx-300);
+  font-size: 14px;
+  line-height: 1.6;
+}
+
+.foot {
+  display: flex;
+  justify-content: flex-end;
+  gap: 10px;
+  padding: 16px 24px 22px;
+  border-top: 1px solid var(--line-soft);
+}
+
+@media (max-width: 540px) {
+  .backdrop { padding: 12px; }
+  .foot { flex-direction: column-reverse; }
+  .foot > * { width: 100%; justify-content: center; }
+}

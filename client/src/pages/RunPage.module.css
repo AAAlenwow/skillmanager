@@ -1,0 +1,209 @@
+.page {
+  display: grid;
+  grid-template-columns: 380px 1fr;
+  gap: 22px;
+  align-items: stretch;
+  min-height: 560px;
+}
+
+.colHead { display: flex; flex-direction: column; gap: 3px; margin-bottom: 6px; }
+.colTitle { font-size: 18px; font-weight: 500; color: var(--tx-100); }
+
+/* ===================================================== controls */
+.controls {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  padding: 20px;
+  align-self: start;
+}
+
+.inject {
+  border: 1px solid var(--line);
+  border-radius: var(--r-md);
+  background: var(--surface-1);
+  padding: 12px;
+}
+.injectHead {
+  display: flex; align-items: center; justify-content: space-between;
+  margin-bottom: 10px;
+}
+.injectEmpty {
+  display: flex; align-items: center; justify-content: space-between;
+  gap: 10px; font-size: 12.5px; color: var(--tx-500);
+}
+.injectList { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 6px; }
+.injectItem {
+  display: flex; align-items: center; gap: 9px;
+  padding: 7px 9px; border-radius: var(--r-sm);
+  border: 1px solid var(--line-soft);
+  background: var(--surface-0);
+}
+.injectIdx  { font-family: var(--font-mono); font-size: 11px; color: var(--tx-700); width: 14px; }
+.injectRole {
+  font-family: var(--font-mono); font-size: 9.5px; letter-spacing: 0.06em;
+  padding: 2px 7px; border-radius: var(--r-pill); flex: none;
+}
+.injectBase  { color: var(--ember-400); background: rgba(200,96,26,.1); }
+.injectSkill { color: var(--cyan-400);  background: rgba(30,158,130,.09); }
+.injectName {
+  font-family: var(--font-mono); font-size: 12.5px; color: var(--tx-300);
+  overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+}
+
+.dualRow { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+
+.segment {
+  display: flex; gap: 3px; padding: 3px;
+  border: 1px solid var(--line); border-radius: var(--r-md);
+  background: var(--surface-1);
+}
+.segBtn {
+  flex: 1; font-family: var(--font-mono); font-size: 12px;
+  padding: 8px 6px; border: none; border-radius: var(--r-sm);
+  background: none; color: var(--tx-500); cursor: pointer;
+  transition: all var(--t-fast) var(--ease);
+}
+.segBtn:hover { color: var(--tx-300); }
+.segActive {
+  background: var(--surface-0);
+  color: var(--tx-100);
+  border: 1px solid var(--line);
+  box-shadow: var(--sh-1);
+}
+
+.runRow { display: flex; margin-top: 2px; }
+.notifyHint {
+  font-size: 12px; color: var(--ember-400);
+  background: var(--ember-050);
+  border: 1px solid rgba(200,96,26,.25);
+  border-radius: var(--r-md);
+  padding: 9px 12px; cursor: pointer; text-align: left;
+  transition: background var(--t-fast);
+}
+.notifyHint:hover { background: rgba(200,96,26,.1); }
+
+/* ===================================================== console
+   Intentionally dark — a terminal on a light page is a clear
+   editorial choice that makes the output easy to read.          */
+.consoleCol {
+  display: flex; flex-direction: column;
+  border: 1px solid #2a2c38;
+  border-radius: var(--r-lg);
+  overflow: hidden;
+  background: #14151c;
+  box-shadow: var(--sh-3);
+  min-height: 0;
+}
+.consoleHead {
+  display: flex; align-items: center; justify-content: space-between;
+  gap: 12px; padding: 11px 14px;
+  background: linear-gradient(180deg, #1e2030, #181926);
+  border-bottom: 1px solid #2a2c38;
+  flex-wrap: wrap;
+}
+.consoleTitle {
+  display: flex; align-items: center; gap: 11px;
+  color: #6e7494; font-size: 12px;
+}
+.dots { display: inline-flex; gap: 6px; }
+.dots i { width: 10px; height: 10px; border-radius: 50%; display: inline-block; }
+.dots i:nth-child(1) { background: #ff5f57; }
+.dots i:nth-child(2) { background: #febc2e; }
+.dots i:nth-child(3) { background: #28c840; }
+
+.consoleStat {
+  display: flex; align-items: center; gap: 8px; flex-wrap: wrap;
+}
+.statChip {
+  font-family: var(--font-mono); font-size: 10.5px; letter-spacing: 0.04em;
+  padding: 3px 9px; border-radius: var(--r-pill);
+  border: 1px solid #2a2c38; color: #6e7494; background: #1e2030;
+}
+.statLive {
+  color: var(--ember-300);
+  border-color: rgba(200,96,26,.4);
+  display: inline-flex; align-items: center; gap: 6px;
+}
+.liveDot {
+  width: 6px; height: 6px; border-radius: 50%;
+  background: var(--ember-300);
+  animation: pulse-ember 1s ease-in-out infinite;
+}
+.statDone { color: var(--cyan-400); border-color: rgba(30,158,130,.4); }
+
+/* override btn styles inside dark console head */
+.consoleHead .btn {
+  background: #1e2030; border-color: #2a2c38; color: #8890b0;
+  box-shadow: none;
+}
+.consoleHead .btn:hover { background: #262840; border-color: #3a3d54; color: #c0c8e0; }
+
+.console {
+  flex: 1; overflow: auto;
+  padding: 18px 20px;
+  font-family: var(--font-mono); font-size: 13px; line-height: 1.7;
+  color: #c0c8e0;
+  min-height: 380px;
+  background: #14151c;
+}
+
+.consoleEmpty {
+  display: flex; flex-direction: column; gap: 4px;
+  color: #4e5270; font-family: var(--font-body);
+  padding-top: 8%; align-items: flex-start;
+}
+.cursor {
+  color: var(--ember-300); font-family: var(--font-mono);
+  animation: blink 1.1s steps(2) infinite; font-size: 18px;
+}
+@keyframes blink { 50% { opacity: 0; } }
+
+.logStart {
+  display: flex; align-items: baseline; gap: 8px;
+  color: #4e5270; font-size: 12px;
+  padding-bottom: 12px; margin-bottom: 12px;
+  border-bottom: 1px dashed #2a2c38;
+}
+.logStart b { color: var(--ember-200); }
+
+.logBadge, .logBadgeErr, .logBadgeDone {
+  flex: none; font-size: 9.5px; letter-spacing: 0.12em;
+  text-transform: uppercase; padding: 2px 7px; border-radius: 4px;
+}
+.logBadge    { color: var(--ember-200); background: rgba(200,96,26,.18); }
+.logBadgeErr { color: #ffaaaa;          background: rgba(214,59,59,.18); }
+.logBadgeDone{ color: var(--cyan-300);  background: rgba(30,158,130,.15); }
+
+.outputText {
+  margin: 0; white-space: pre-wrap; word-break: break-word;
+  color: #e0e6f0; display: inline;
+}
+.streamCursor {
+  display: inline-block; width: 8px; height: 16px;
+  margin-left: 2px; vertical-align: text-bottom;
+  background: var(--ember-300);
+  animation: blink 1s steps(2) infinite;
+}
+
+.logError {
+  display: flex; align-items: baseline; gap: 8px;
+  margin-top: 16px; padding: 10px 12px;
+  border-radius: var(--r-sm);
+  border: 1px solid rgba(214,59,59,.3);
+  background: rgba(214,59,59,.1);
+  color: #ffaaaa; font-size: 12.5px;
+}
+.logDone {
+  display: flex; align-items: center; gap: 8px;
+  margin-top: 16px; color: var(--cyan-300); font-size: 12px;
+}
+
+/* responsive */
+@media (max-width: 920px) {
+  .page { grid-template-columns: 1fr; }
+  .console { min-height: 320px; max-height: 60vh; }
+}
+@media (max-width: 520px) {
+  .dualRow { grid-template-columns: 1fr; }
+}

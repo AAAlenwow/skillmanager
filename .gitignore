@@ -1,0 +1,12 @@
+node_modules/
+dist/
+*.log
+.DS_Store
+.env
+.env.local
+server/dist/
+client/dist/
+.vite/
+coverage/
+*.tmp
+.skill-studio-data/
